@@ -568,10 +568,16 @@ export function NfcCardStudio3D({
       if (!container) return;
       const w = container.clientWidth || 640;
       const h = container.clientHeight || 460;
-      camera.aspect = w / h;
+      const aspect = Math.max(0.5, w / Math.max(1, h));
+      camera.aspect = aspect;
+      // Pull camera back on narrow portrait containers so full metal card fits cleanly
+      camera.position.z = aspect < 1.25 ? 7.2 * (1.28 / aspect) : 7.2;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
+    onResize();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(container);
     window.addEventListener('resize', onResize);
 
     let raf = 0;
@@ -624,6 +630,7 @@ export function NfcCardStudio3D({
       el.removeEventListener('dblclick', onDblClick);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      ro.disconnect();
       window.removeEventListener('resize', onResize);
       renderer.dispose();
       envTex.dispose();
@@ -646,7 +653,7 @@ export function NfcCardStudio3D({
   return (
     <div
       ref={containerRef}
-      className="h-full w-full cursor-grab active:cursor-grabbing select-none"
+      className="h-full w-full cursor-grab active:cursor-grabbing select-none touch-none"
       aria-label="Interactive 3D NOID ORBIT metal card"
     />
   );

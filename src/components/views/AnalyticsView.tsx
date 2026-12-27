@@ -42,25 +42,26 @@ export function AnalyticsView({ profile }: AnalyticsViewProps) {
             3D Global Tap Topology<span className="noid-dot">.</span>
           </h1>
           <p className="mt-1 font-mono text-xs text-[#8b8f9e]">
-            Interactive WebGL signal globe mapping real-time NFC handshakes & QR scans across 8 hubs
+            Full meshy holographic world map · Touch/drag to spin, pinch/buttons to zoom, tap any hub beacon
           </p>
         </div>
         <StatusBadge label="8 ACTIVE HUBS" tone="crimson" />
       </div>
 
-      {/* 3D Globe + City Inspector */}
+      {/* Full 3D World Globe + City Inspector */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <section className="hud-panel-crimson noid-top-stripe overflow-hidden rounded-xl xl:col-span-7">
-          <div className="flex items-center justify-between border-b border-white/8 px-5 py-3">
+        <section className="hud-panel-crimson noid-top-stripe overflow-hidden rounded-xl xl:col-span-7 flex flex-col">
+          <div className="flex items-center justify-between border-b border-white/8 px-4 sm:px-5 py-3">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
               <Globe2 className="h-4 w-4 text-[#ff3b49]" />
-              <span>Orbital Relay Network</span>
+              <span>Orbital Relay World Map</span>
             </div>
-            <span className="font-mono text-[10px] text-[#8b8f9e]">
+            <span className="hidden sm:inline font-mono text-[10px] text-[#8b8f9e]">
               DRAG TO SPIN · CLICK BEACON
             </span>
           </div>
-          <div className="relative h-[360px] sm:h-[420px] w-full dot-matrix-red-bg">
+
+          <div className="relative h-[340px] sm:h-[440px] lg:h-[470px] w-full dot-matrix-red-bg">
             <TapGlobe3D
               cities={GLOBAL_CITY_NODES}
               selectedCityId={selectedCityId}
@@ -69,8 +70,9 @@ export function AnalyticsView({ profile }: AnalyticsViewProps) {
                 noidAudio.playClick();
               }}
             />
-            {/* Selected city overlay HUD chip */}
-            <div className="pointer-events-none absolute bottom-4 left-4 right-4 sm:right-auto rounded-lg border border-[#ff1e2d]/45 bg-[#09090d]/88 px-4 py-3 backdrop-blur-md">
+
+            {/* Desktop overlay telemetry chip (hidden on mobile so full globe stays 100% unobstructed!) */}
+            <div className="pointer-events-none hidden sm:block absolute bottom-4 left-4 rounded-lg border border-[#ff1e2d]/45 bg-[#09090d]/88 px-4 py-3 backdrop-blur-md">
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b49]">
                 <MapPin className="h-3 w-3" />
                 <span>
@@ -92,6 +94,31 @@ export function AnalyticsView({ profile }: AnalyticsViewProps) {
                   <Smartphone className="h-3 w-3" /> {selectedCity.topDevice}
                 </span>
               </div>
+            </div>
+          </div>
+
+          {/* Mobile-only clean stacked telemetry readout below the globe */}
+          <div className="sm:hidden border-t border-[#ff1e2d]/28 bg-[#09090d]/92 px-4 py-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b49]">
+                <MapPin className="h-3 w-3" />
+                <span>
+                  {selectedCity.city}, {selectedCity.country}
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-emerald-400">{selectedCity.delta}</span>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between">
+              <span className="font-display text-2xl font-bold text-white">
+                {selectedCity.taps.toLocaleString()}
+              </span>
+              <span className="font-mono text-[10px] text-[#8b8f9e]">
+                {selectedCity.share}% · {selectedCity.peakHour}
+              </span>
+            </div>
+            <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] text-[#7c808f]">
+              <Smartphone className="h-3 w-3" />
+              <span>{selectedCity.topDevice}</span>
             </div>
           </div>
         </section>
