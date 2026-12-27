@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowUpRight,
@@ -31,13 +31,14 @@ import {
 } from '../../data/orbitData';
 import { noidAudio } from '../../lib/audio';
 import type { DashboardRoute, OrbitProfile } from '../../types/orbit';
-import { SectionEyebrow, StatCard, StatusBadge } from '../HudPrimitives';
+import { SectionEyebrow, SignalWaveform, StatCard, StatusBadge } from '../HudPrimitives';
 import { NfcCardStudio3D } from '../three/NfcCardStudio3D';
 
 interface OverviewViewProps {
   profile: OrbitProfile;
   totalLeads: number;
   onNavigate: (route: DashboardRoute) => void;
+  onTriggerWarp: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -45,6 +46,7 @@ export function OverviewView({
   profile,
   totalLeads,
   onNavigate,
+  onTriggerWarp,
   onNotify,
 }: OverviewViewProps) {
   const [range, setRange] = useState<'7D' | '30D'>('7D');
@@ -52,6 +54,18 @@ export function OverviewView({
   const [flipSignal, setFlipSignal] = useState(0);
   const [pulseSignal, setPulseSignal] = useState(0);
   const [liveTaps, setLiveTaps] = useState(5380);
+  const [clock, setClock] = useState(() =>
+    new Date().toLocaleTimeString('en-IN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  );
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setClock(
+        new Date().toLocaleTimeString('en-IN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      );
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const chartData = range === '7D' ? TAP_SERIES_7D : TAP_SERIES_30D;
   const finish = CARD_FINISHES[profile.finish];
@@ -67,8 +81,9 @@ export function OverviewView({
   const handleSimulateTap = () => {
     setPulseSignal((s) => s + 1);
     setLiveTaps((t) => t + 1);
+    onTriggerWarp();
     noidAudio.playNfcTap();
-    onNotify('Simulated encrypted NFC tap · NTAG424 DNA OK');
+    onNotify('Simulated encrypted NFC tap · Spatial shockwave emitted');
   };
 
   return (
@@ -105,6 +120,21 @@ export function OverviewView({
         </div>
       </div>
 
+      {/* Live Spatial Telemetry Ribbon */}
+      <div className="hud-panel-crimson rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.16em] uppercase">
+          <SignalWaveform />
+          <span className="text-[#ff5a66] font-medium">ORBITAL RELAY LIVE</span>
+          <span className="hidden sm:inline h-3 w-px bg-white/15" />
+          <span className="hidden sm:inline text-[#c7c9d1]">8 GLOBAL HUBS</span>
+          <span className="hidden md:inline h-3 w-px bg-white/15" />
+          <span className="hidden md:inline text-emerald-400">99.98% UPTIME</span>
+        </div>
+        <div className="font-mono text-[10px] tracking-[0.2em] text-[#e4e6ed]">
+          IST // <span className="text-[#ff3b49] font-display text-xs">{clock}</span>
+        </div>
+      </div>
+
       {/* KPI Row */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
@@ -113,6 +143,7 @@ export function OverviewView({
           delta="+24.8%"
           sublabel="3,214 via primary metal card"
           accent
+          sparkline={[340, 418, 389, 526, 694, 842, 760]}
           icon={<Zap className="h-4 w-4" />}
         />
         <StatCard
@@ -120,6 +151,7 @@ export function OverviewView({
           value="9,412"
           delta="+18.2%"
           sublabel="Unique reach across 14 cities"
+          sparkline={[620, 710, 690, 840, 920, 1080, 1140]}
           icon={<Eye className="h-4 w-4" />}
         />
         <StatCard
@@ -127,6 +159,7 @@ export function OverviewView({
           value={String(totalLeads + 241)}
           delta="+31.0%"
           sublabel="Direct vCard & crew syncs"
+          sparkline={[18, 26, 22, 34, 41, 48, 52]}
           icon={<Users className="h-4 w-4" />}
         />
         <StatCard
@@ -134,6 +167,7 @@ export function OverviewView({
           value="38.4%"
           delta="+6.2%"
           sublabel="Avg link depth: 2.3 actions"
+          sparkline={[29, 31, 30, 34, 36, 37, 38.4]}
           icon={<Activity className="h-4 w-4" />}
         />
       </div>

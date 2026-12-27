@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Menu,
   Settings,
+  Sparkles,
   UserCircle2,
   Users,
   Volume2,
@@ -14,14 +15,16 @@ import {
 } from 'lucide-react';
 import { noidAudio } from '../lib/audio';
 import type { DashboardRoute, GraphicsSettings, OrbitProfile } from '../types/orbit';
-import { NoidWordmark, ReticleFrame } from './HudPrimitives';
+import { NoidWordmark, ReticleFrame, SignalWaveform } from './HudPrimitives';
 import { AmbientOrbitBackground } from './three/AmbientOrbitBackground';
 
 interface DashboardShellProps {
   route: DashboardRoute;
   profile: OrbitProfile;
   graphics: GraphicsSettings;
+  warpSignal: number;
   onNavigate: (route: DashboardRoute) => void;
+  onTriggerWarp: () => void;
   onToggleSound: () => void;
   children: ReactNode;
 }
@@ -45,7 +48,9 @@ export function DashboardShell({
   route,
   profile,
   graphics,
+  warpSignal,
   onNavigate,
+  onTriggerWarp,
   onToggleSound,
   children,
 }: DashboardShellProps) {
@@ -62,11 +67,13 @@ export function DashboardShell({
       {/* Ambient NOID Crimson Aura */}
       <div className="pointer-events-none fixed inset-0 z-0 noid-ambient-aura" />
 
-      {/* Persistent Ambient Three.js Orbital Wireframe Backdrop */}
+      {/* Persistent Ambient Spatial Three.js Nebula + Astrolabe Universe */}
       <AmbientOrbitBackground
         enabled={graphics.ambientOrbits}
         highQuality={graphics.highQuality3D}
         reducedMotion={graphics.reducedMotion}
+        route={route}
+        warpSignal={warpSignal}
       />
 
       {/* Corner Registration Reticles */}
@@ -99,6 +106,15 @@ export function DashboardShell({
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            onClick={onTriggerWarp}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded border border-[#ff1e2d]/42 bg-[#ff1e2d]/12 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-[#ff5a66] transition hover:bg-[#ff1e2d] hover:text-white hover:shadow-[0_0_20px_rgba(255,30,45,0.45)] cursor-pointer"
+            title="Emit 3D spatial shockwave across the background universe"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Warp Pulse</span>
+          </button>
+
           <button
             onClick={onToggleSound}
             className="flex h-8 w-8 items-center justify-center rounded border border-white/12 bg-white/4 text-[#c7c9d1] hover:border-[#ff1e2d]/45 hover:text-white cursor-pointer"
@@ -162,16 +178,17 @@ export function DashboardShell({
           </nav>
 
           {/* Orbital Status Footer Card */}
-          <div className="mt-4 rounded-lg border border-[#ff1e2d]/28 bg-[#12080a]/75 p-3.5">
+          <div className="mt-4 rounded-xl border border-[#ff1e2d]/32 bg-[#12080a]/70 p-3.5 backdrop-blur-xl shadow-[0_0_24px_rgba(255,30,45,0.08)]">
             <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.2em] uppercase text-[#ff5a66]">
-              <span>ORBITAL LOCK</span>
-              <span>WAVE 01</span>
+              <span>SPATIAL CORE</span>
+              <SignalWaveform />
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-[78%] rounded-full bg-[#ff1e2d] shadow-[0_0_10px_rgba(255,30,45,0.7)]" />
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-full w-[88%] rounded-full bg-gradient-to-r from-[#ff1e2d] to-[#ff606e] shadow-[0_0_12px_rgba(255,30,45,0.75)]" />
             </div>
-            <div className="mt-2 font-mono text-[10px] text-[#8b8f9e]">
-              Launch target: 01 JAN 2027
+            <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[#8b8f9e]">
+              <span>SIGNAL // 98%</span>
+              <span className="text-[#ff5a66]">WAVE 01</span>
             </div>
           </div>
         </aside>

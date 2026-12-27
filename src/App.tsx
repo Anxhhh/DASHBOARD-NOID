@@ -23,6 +23,7 @@ export function App() {
   const [leads, setLeads] = useState<ConnectionLead[]>(INITIAL_LEADS);
   const [hardware, setHardware] = useState<HardwareCardUnit[]>(INITIAL_HARDWARE);
   const [toast, setToast] = useState<string | null>(null);
+  const [warpSignal, setWarpSignal] = useState(0);
   const [graphics, setGraphics] = useState<GraphicsSettings>({
     scanlines: true,
     highQuality3D: true,
@@ -78,6 +79,10 @@ export function App() {
     setLeads((prev) => [lead, ...prev]);
   }, []);
 
+  const triggerWarp = useCallback(() => {
+    setWarpSignal((w) => w + 1);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-[#050507]">
       {/* Subtle CRT Scanlines overlay (controlled via Settings) */}
@@ -89,7 +94,13 @@ export function App() {
         route={route}
         profile={profile}
         graphics={graphics}
+        warpSignal={warpSignal}
         onNavigate={setRoute}
+        onTriggerWarp={() => {
+          triggerWarp();
+          noidAudio.playNfcTap();
+          notify('Spatial warp shockwave emitted across orbital core');
+        }}
         onToggleSound={toggleSound}
       >
         {route === 'overview' && (
@@ -97,6 +108,7 @@ export function App() {
             profile={profile}
             totalLeads={leads.length}
             onNavigate={setRoute}
+            onTriggerWarp={triggerWarp}
             onNotify={notify}
           />
         )}
