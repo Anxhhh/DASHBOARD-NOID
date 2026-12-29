@@ -4,6 +4,7 @@ import {
   Box,
   Cpu,
   LayoutDashboard,
+  LogOut,
   Menu,
   Settings,
   Sparkles,
@@ -26,6 +27,7 @@ interface DashboardShellProps {
   onNavigate: (route: DashboardRoute) => void;
   onTriggerWarp: () => void;
   onToggleSound: () => void;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
   children: ReactNode;
 }
 
@@ -52,6 +54,7 @@ export function DashboardShell({
   onNavigate,
   onTriggerWarp,
   onToggleSound,
+  onOpenAuth,
   children,
 }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -123,14 +126,23 @@ export function DashboardShell({
             {graphics.soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5 opacity-60" />}
           </button>
 
-          <div className="flex items-center gap-2 rounded-md border border-white/10 bg-[#0b0b12]/90 px-2.5 py-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              noidAudio.playSwitchView();
+              onOpenAuth('login');
+            }}
+            className="flex items-center gap-2 rounded-md border border-white/10 bg-[#0b0b12]/90 px-2.5 py-1.5 transition hover:border-[#ff1e2d]/50 cursor-pointer"
+            title="Switch account or sign in"
+          >
             <span className="flex h-6 w-6 items-center justify-center rounded bg-[#ff1e2d]/20 border border-[#ff1e2d]/45 font-display text-[10px] font-bold text-white">
               {profile.avatarInitials}
             </span>
             <span className="hidden md:inline font-mono text-[11px] text-[#e4e6ed]">
               {profile.handle}
             </span>
-          </div>
+            <LogOut className="h-3 w-3 text-[#7c808f]" />
+          </button>
         </div>
       </header>
 
