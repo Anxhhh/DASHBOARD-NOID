@@ -289,15 +289,6 @@ export function AuthPage({
               <span>BACK TO DASHBOARD</span>
             </button>
           </div>
-
-          <div className="showcase-bottom-card">
-            <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#ff3b49]">
-              NOID // IDENTITY BEYOND REALITY
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#c7c9d1]">
-              One encrypted node for your smart metal NFC card, live analytics globe, and digital universe.
-            </p>
-          </div>
         </section>
 
         {/* Glassmorphic Auth Card Column */}
