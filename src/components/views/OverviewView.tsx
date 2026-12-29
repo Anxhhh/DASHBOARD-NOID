@@ -83,7 +83,7 @@ export function OverviewView({
     setLiveTaps((t) => t + 1);
     onTriggerWarp();
     noidAudio.playNfcTap();
-    onNotify('Simulated encrypted NFC tap · Spatial shockwave emitted');
+    onNotify('Simulated encrypted NFC tap · Meteor streak launched');
   };
 
   return (

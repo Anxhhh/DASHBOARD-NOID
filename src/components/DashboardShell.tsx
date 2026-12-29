@@ -70,13 +70,14 @@ export function DashboardShell({
       {/* Ambient NOID Crimson Aura */}
       <div className="pointer-events-none fixed inset-0 z-0 noid-ambient-aura" />
 
-      {/* Persistent Ambient Spatial Three.js Nebula + Astrolabe Universe */}
+      {/* Calm Interactive Spatial Stardust & Meteor Sky (Dashboard) */}
       <AmbientOrbitBackground
         enabled={graphics.ambientOrbits}
         highQuality={graphics.highQuality3D}
         reducedMotion={graphics.reducedMotion}
         route={route}
         warpSignal={warpSignal}
+        variant="dashboard"
       />
 
       {/* Corner Registration Reticles */}
@@ -112,10 +113,10 @@ export function DashboardShell({
           <button
             onClick={onTriggerWarp}
             className="hidden sm:inline-flex items-center gap-1.5 rounded border border-[#ff1e2d]/42 bg-[#ff1e2d]/12 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-[#ff5a66] transition hover:bg-[#ff1e2d] hover:text-white hover:shadow-[0_0_20px_rgba(255,30,45,0.45)] cursor-pointer"
-            title="Emit 3D spatial shockwave across the background universe"
+            title="Trigger interactive meteor shower across the sky"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Warp Pulse</span>
+            <span>Meteor Shower</span>
           </button>
 
           <button

@@ -157,6 +157,7 @@ export function App() {
             reducedMotion={graphics.reducedMotion}
             route="overview"
             warpSignal={warpSignal}
+            variant="auth"
           />
           <div className="hidden xl:block">
             <ReticleFrame />
@@ -179,7 +180,7 @@ export function App() {
           onTriggerWarp={() => {
             triggerWarp();
             noidAudio.playNfcTap();
-            notify('Spatial warp shockwave emitted across orbital core');
+            notify('Meteor shower drifting across orbital sky');
           }}
           onToggleSound={toggleSound}
           onOpenAuth={openAuth}
